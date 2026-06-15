@@ -88,9 +88,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--pink-blush);
-      border: 1px solid var(--pink-border);
-      color: var(--pink);
+      background: rgba(194,24,91,0.15);
+      border: 1px solid rgba(194,24,91,0.4);
+      color: #f48fb1;
       font-size: 13px;
       font-weight: 600;
       padding: 6px 14px;
@@ -108,7 +108,7 @@
       font-weight: 900;
       line-height: 1.05;
       letter-spacing: -2px;
-      color: var(--dark);
+      color: white;
       margin-bottom: 24px;
     }
     .hero h1 em {
@@ -117,12 +117,12 @@
     }
     .hero-desc {
       font-size: 17px;
-      color: #555;
+      color: rgba(255,255,255,0.75);
       line-height: 1.75;
       margin-bottom: 40px;
       max-width: 480px;
     }
-    .hero-desc strong { color: var(--dark); }
+    .hero-desc strong { color: white; }
     .hero-buttons {
       display: flex;
       gap: 12px;
@@ -144,23 +144,23 @@
     }
     .btn-primary:hover { background: var(--pink-light); transform: translateY(-1px); }
     .btn-secondary {
-      background: var(--white);
-      color: var(--dark);
+      background: rgba(255,255,255,0.08);
+      color: white;
       padding: 14px 32px;
       border-radius: 8px;
       font-weight: 600;
       font-size: 15px;
       text-decoration: none;
-      border: 1.5px solid #ddd;
-      transition: border-color 0.2s;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      transition: border-color 0.2s, background 0.2s;
       display: inline-flex;
       align-items: center;
       gap: 8px;
     }
-    .btn-secondary:hover { border-color: var(--pink); color: var(--pink); }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.12); }
     .hero-note {
       font-size: 13px;
-      color: #aaa;
+      color: rgba(255,255,255,0.4);
     }
     .hero-note strong { color: var(--pink); }
 
@@ -560,7 +560,7 @@
   </nav>
 
   <!-- HERO -->
-  <section style="border-bottom: 1px solid #eee;">
+  <section style="border-bottom: 1px solid #eee; background: #1a1a28;">
     <div class="hero">
       <div class="hero-left">
         <div class="hero-badge"><span class="dot"></span> Now available on Gumroad</div>
