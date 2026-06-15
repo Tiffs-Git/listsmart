@@ -68,38 +68,29 @@
 
     /* ── HERO ── */
     .hero {
-      background: linear-gradient(135deg, #1a1a2e 0%, #2d1b3d 50%, #1a1a2e 100%);
-      color: white;
+      background: linear-gradient(135deg, #FFF0F5 0%, #FCE4EC 100%);
+      color: var(--dark);
       padding: 100px 48px 80px;
       text-align: center;
       position: relative;
       overflow: hidden;
+      border-bottom: 2px solid var(--pink-border);
     }
     .hero::before {
       content: '';
       position: absolute;
-      top: -100px;
-      left: -100px;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(194,24,91,0.25) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero::after {
-      content: '';
-      position: absolute;
-      bottom: -100px;
-      right: -100px;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(233,30,140,0.2) 0%, transparent 70%);
+      top: -80px;
+      right: -80px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(194,24,91,0.08) 0%, transparent 70%);
       pointer-events: none;
     }
     .hero-tag {
       display: inline-block;
-      background: rgba(194,24,91,0.2);
-      border: 1px solid rgba(194,24,91,0.5);
-      color: #f48fb1;
+      background: var(--pink-pale);
+      border: 1px solid var(--pink-border);
+      color: var(--pink);
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 2px;
@@ -114,29 +105,27 @@
       line-height: 1.05;
       letter-spacing: -2px;
       margin-bottom: 12px;
+      color: var(--dark);
     }
     .hero h1 .highlight {
-      background: linear-gradient(135deg, #C2185B, #E91E8C);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: var(--pink);
     }
     .hero-tagline {
       font-size: 16px;
-      color: #f48fb1;
+      color: var(--pink);
       font-style: italic;
       margin-bottom: 32px;
       font-weight: 500;
     }
     .hero-desc {
       font-size: clamp(16px, 2.5vw, 20px);
-      color: rgba(255,255,255,0.85);
+      color: #555;
       max-width: 700px;
       margin: 0 auto 48px;
       line-height: 1.7;
     }
     .hero-desc strong {
-      color: white;
+      color: var(--dark);
       font-weight: 700;
     }
     .hero-buttons {
@@ -146,7 +135,7 @@
       flex-wrap: wrap;
     }
     .btn-primary {
-      background: linear-gradient(135deg, #C2185B, #E91E8C);
+      background: var(--pink);
       color: white;
       padding: 16px 40px;
       border-radius: 50px;
@@ -154,30 +143,31 @@
       font-size: 16px;
       text-decoration: none;
       transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 24px rgba(194,24,91,0.4);
+      box-shadow: 0 4px 24px rgba(194,24,91,0.3);
     }
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 32px rgba(194,24,91,0.5);
+      box-shadow: 0 8px 32px rgba(194,24,91,0.4);
+      background: var(--pink-light);
     }
     .btn-secondary {
-      background: rgba(255,255,255,0.1);
-      color: white;
+      background: white;
+      color: var(--pink);
       padding: 16px 40px;
       border-radius: 50px;
       font-weight: 700;
       font-size: 16px;
       text-decoration: none;
-      border: 1px solid rgba(255,255,255,0.2);
-      transition: background 0.2s;
+      border: 2px solid var(--pink-border);
+      transition: background 0.2s, border-color 0.2s;
     }
-    .btn-secondary:hover { background: rgba(255,255,255,0.15); }
+    .btn-secondary:hover { border-color: var(--pink); background: var(--pink-blush); }
     .hero-price-note {
       margin-top: 24px;
       font-size: 13px;
-      color: rgba(255,255,255,0.5);
+      color: #999;
     }
-    .hero-price-note strong { color: #f48fb1; }
+    .hero-price-note strong { color: var(--pink); }
 
     /* ── PAIN POINT ── */
     .pain {
@@ -327,28 +317,34 @@
 
     /* ── LIVE DATA CALLOUT ── */
     .live-data {
-      background: linear-gradient(135deg, var(--pink), var(--pink-light));
+      background: var(--pink-pale);
+      border-top: 2px solid var(--pink-border);
+      border-bottom: 2px solid var(--pink-border);
       padding: 64px 48px;
       text-align: center;
-      color: white;
+      color: var(--dark);
     }
     .live-data h2 {
       font-size: clamp(24px, 4vw, 40px);
       font-weight: 900;
       margin-bottom: 16px;
       line-height: 1.2;
+      color: var(--dark);
+    }
+    .live-data h2 em {
+      color: var(--pink);
+      font-style: normal;
     }
     .live-data p {
       font-size: 18px;
-      opacity: 0.9;
+      color: #555;
       max-width: 600px;
       margin: 0 auto;
       line-height: 1.7;
     }
     .live-pill {
       display: inline-block;
-      background: rgba(255,255,255,0.2);
-      border: 1px solid rgba(255,255,255,0.4);
+      background: var(--pink);
       color: white;
       font-size: 12px;
       font-weight: 700;
@@ -400,25 +396,23 @@
       margin-top: 1px;
     }
     .inbox-callout {
-      background: linear-gradient(135deg, #1a1a2e, #2d1b3d);
+      background: white;
+      border: 2px solid var(--pink-border);
       border-radius: 24px;
       padding: 40px 36px;
-      color: white;
       text-align: center;
+      box-shadow: 0 8px 32px rgba(194,24,91,0.08);
     }
     .inbox-callout .price {
       font-size: 64px;
       font-weight: 900;
-      background: linear-gradient(135deg, #C2185B, #E91E8C);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: var(--pink);
       line-height: 1;
       margin-bottom: 4px;
     }
     .inbox-callout .price-label {
       font-size: 13px;
-      color: #f48fb1;
+      color: #999;
       font-weight: 600;
       letter-spacing: 1px;
       text-transform: uppercase;
@@ -426,7 +420,7 @@
     }
     .inbox-callout p {
       font-size: 14px;
-      color: rgba(255,255,255,0.65);
+      color: #666;
       margin-bottom: 28px;
       line-height: 1.6;
     }
@@ -443,9 +437,9 @@
       margin-top: 20px;
     }
     .no-sub-pill {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.15);
-      color: rgba(255,255,255,0.7);
+      background: var(--pink-pale);
+      border: 1px solid var(--pink-border);
+      color: var(--pink);
       font-size: 11px;
       font-weight: 600;
       padding: 5px 12px;
@@ -455,8 +449,9 @@
 
     /* ── FOOTER ── */
     footer {
-      background: var(--dark);
-      color: rgba(255,255,255,0.5);
+      background: var(--pink-pale);
+      border-top: 2px solid var(--pink-border);
+      color: #999;
       text-align: center;
       padding: 40px 48px;
       font-size: 13px;
@@ -587,7 +582,7 @@
   <!-- LIVE DATA CALLOUT -->
   <section class="live-data">
     <div class="live-pill">🟢 Live Data</div>
-    <h2>Not old. Not stale.<br>Not yesterday's trends.</h2>
+    <h2>Not old. Not stale.<br><em>Not yesterday's trends.</em></h2>
     <p>Every time you run ListSmart, it pulls fresh data from Depop in real time — right before you list. What's working today is what builds your listing today.</p>
   </section>
 
