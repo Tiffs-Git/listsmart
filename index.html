@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ListSmart by PlayWorks</title>
+  <meta name="description" content="ListSmart scrapes live Depop listings, finds what's getting likes, and writes your description from real data. Download once, done." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink: #C2185B;
+      --pink-light: #E91E8C;
+      --pink-pale: #FCE4EC;
+      --pink-blush: #FFF0F5;
+      --pink-border: #F8BBD9;
+      --white: #ffffff;
+      --dark: #1a1a2e;
+      --gray: #666;
+      --light-gray: #f9f9f9;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+      background: var(--white);
+      border-bottom: 1px solid var(--pink-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--pink);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span {
+      color: var(--dark);
+      font-weight: 400;
+      font-size: 13px;
+      display: block;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .nav-cta {
+      background: var(--pink);
+      color: white;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--pink-light); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #2d1b3d 50%, #1a1a2e 100%);
+      color: white;
+      padding: 100px 48px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(194,24,91,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(233,30,140,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(194,24,91,0.2);
+      border: 1px solid rgba(194,24,91,0.5);
+      color: #f48fb1;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 12px;
+    }
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, #C2185B, #E91E8C);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-tagline {
+      font-size: 16px;
+      color: #f48fb1;
+      font-style: italic;
+      margin-bottom: 32px;
+      font-weight: 500;
+    }
+    .hero-desc {
+      font-size: clamp(16px, 2.5vw, 20px);
+      color: rgba(255,255,255,0.85);
+      max-width: 700px;
+      margin: 0 auto 48px;
+      line-height: 1.7;
+    }
+    .hero-desc strong {
+      color: white;
+      font-weight: 700;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #C2185B, #E91E8C);
+      color: white;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(194,24,91,0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(194,24,91,0.5);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.1);
+      color: white;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.15); }
+    .hero-price-note {
+      margin-top: 24px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+    }
+    .hero-price-note strong { color: #f48fb1; }
+
+    /* ── PAIN POINT ── */
+    .pain {
+      background: var(--pink-blush);
+      padding: 72px 48px;
+      text-align: center;
+    }
+    .pain h2 {
+      font-size: clamp(26px, 4vw, 42px);
+      font-weight: 900;
+      color: var(--dark);
+      max-width: 700px;
+      margin: 0 auto 16px;
+      line-height: 1.2;
+    }
+    .pain h2 em {
+      color: var(--pink);
+      font-style: normal;
+    }
+    .pain p {
+      font-size: 18px;
+      color: var(--gray);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ── WHAT YOU GET ── */
+    .what {
+      padding: 80px 48px;
+      background: var(--white);
+    }
+    .section-label {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      text-align: center;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 900;
+      color: var(--dark);
+      margin-bottom: 56px;
+      line-height: 1.15;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .feature-card {
+      background: var(--pink-blush);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 20px;
+      padding: 32px 28px;
+    }
+    .feature-icon {
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+    .feature-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      font-size: 15px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+    .feature-card .data-badge {
+      display: inline-block;
+      background: var(--pink-pale);
+      color: var(--pink);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how {
+      background: var(--pink-blush);
+      padding: 80px 48px;
+    }
+    .steps {
+      display: flex;
+      gap: 0;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: 15%;
+      right: 15%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--pink), var(--pink-light));
+      z-index: 0;
+    }
+    .step {
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .step-num {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, var(--pink), var(--pink-light));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+      color: white;
+      margin: 0 auto 20px;
+      box-shadow: 0 4px 16px rgba(194,24,91,0.35);
+    }
+    .step h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .step p {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* ── LIVE DATA CALLOUT ── */
+    .live-data {
+      background: linear-gradient(135deg, var(--pink), var(--pink-light));
+      padding: 64px 48px;
+      text-align: center;
+      color: white;
+    }
+    .live-data h2 {
+      font-size: clamp(24px, 4vw, 40px);
+      font-weight: 900;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .live-data p {
+      font-size: 18px;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+    .live-pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+    }
+
+    /* ── WHAT'S IN THE BOX ── */
+    .inbox {
+      padding: 80px 48px;
+      background: var(--white);
+    }
+    .inbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      max-width: 900px;
+      margin: 0 auto;
+      align-items: center;
+    }
+    .inbox-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .inbox-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 16px;
+      color: var(--dark);
+    }
+    .inbox-list li .check {
+      width: 24px;
+      height: 24px;
+      background: var(--pink-pale);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pink);
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .inbox-callout {
+      background: linear-gradient(135deg, #1a1a2e, #2d1b3d);
+      border-radius: 24px;
+      padding: 40px 36px;
+      color: white;
+      text-align: center;
+    }
+    .inbox-callout .price {
+      font-size: 64px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #C2185B, #E91E8C);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .inbox-callout .price-label {
+      font-size: 13px;
+      color: #f48fb1;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .inbox-callout p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+    .inbox-callout .btn-primary {
+      display: block;
+      width: 100%;
+      text-align: center;
+    }
+    .no-sub-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .no-sub-pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.7);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 50px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 40px 48px;
+      font-size: 13px;
+    }
+    footer strong {
+      color: var(--pink);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .hero { padding: 72px 24px 60px; }
+      .pain, .what, .how, .inbox, .live-data { padding: 56px 24px; }
+      .inbox-grid { grid-template-columns: 1fr; }
+      .steps::before { display: none; }
+      footer { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      ListSmart
+      <span>by PlayWorks</span>
+    </div>
+    <a href="https://gumroad.com/PLACEHOLDER" class="nav-cta">Get it — $15</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">Now available on Gumroad</div>
+    <h1><span class="highlight">ListSmart</span><br>by PlayWorks</h1>
+    <p class="hero-tagline">works like play, not like work.</p>
+    <p class="hero-desc">
+      Stuck writing your Depop description? Not sure which hashtags to even use?
+      <strong>ListSmart does the research for you first.</strong> It scrapes live, real-time Depop listings
+      for your exact item — not old data, not yesterday's trends, but what's actually on Depop
+      <strong>right now, right before you list.</strong> Then it writes your description for you next —
+      ready to copy and paste. No rewriting, no guessing. Just copy it and go.
+    </p>
+    <div class="hero-buttons">
+      <a href="https://gumroad.com/PLACEHOLDER" class="btn-primary">Download for $15 →</a>
+      <a href="#how-it-works" class="btn-secondary">See how it works</a>
+    </div>
+    <p class="hero-price-note"><strong>Launch price: $15</strong> · One-time purchase · No subscription ever</p>
+  </section>
+
+  <!-- PAIN POINT -->
+  <section class="pain">
+    <h2>Writing Depop listings is <em>tedious.</em><br>So we automated the hard part.</h2>
+    <p>You know your item. You just don't know what words, hashtags, or price will make it sell. That's what ListSmart figures out — using live data from Depop itself.</p>
+  </section>
+
+  <!-- WHAT YOU GET -->
+  <section class="what">
+    <p class="section-label">What you get</p>
+    <h2 class="section-title">Everything your listing needs.<br>Built from real data.</h2>
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="data-badge">live data</div>
+        <div class="feature-icon">📊</div>
+        <h3>Most Liked Listings</h3>
+        <p>See which real Depop listings for your exact item are getting the most likes right now — titles, prices, and all.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="data-badge">live data</div>
+        <div class="feature-icon">#️⃣</div>
+        <h3>Hashtag Rankings</h3>
+        <p>See which hashtags appear most on top-performing listings. No guessing — ranked by how often they actually show up.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="data-badge">live data</div>
+        <div class="feature-icon">🔍</div>
+        <h3>Top Search Keywords</h3>
+        <p>Find the exact words showing up most in titles and search results for your item type, so your listing speaks Depop's language.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="data-badge">live data</div>
+        <div class="feature-icon">💰</div>
+        <h3>Average Price</h3>
+        <p>Know what similar items are actually selling for before you set your price. No more underselling or overpricing.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">✍️</div>
+        <h3>Ready-to-Paste Description</h3>
+        <p>ListSmart writes your full description and hashtags from the data it just pulled. Copy it, paste it, done. Or hit Regenerate for a different tone.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🏷️</div>
+        <h3>Style & Occasion Tags</h3>
+        <p>Get suggested style and occasion tags that match how buyers are searching — the ones that actually help you show up in Depop search.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how-it-works">
+    <p class="section-label">How it works</p>
+    <h2 class="section-title">Three steps. That's it.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Enter your item</h3>
+        <p>Type in the brand, item type, and color. No photos needed, no account setup.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Scout finds what's selling</h3>
+        <p>ListSmart scrapes live Depop listings and pulls the patterns from the most-liked results.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Copy your listing</h3>
+        <p>Your description, hashtags, and tags are ready. Copy, paste, list. Works like play.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE DATA CALLOUT -->
+  <section class="live-data">
+    <div class="live-pill">🟢 Live Data</div>
+    <h2>Not old. Not stale.<br>Not yesterday's trends.</h2>
+    <p>Every time you run ListSmart, it pulls fresh data from Depop in real time — right before you list. What's working today is what builds your listing today.</p>
+  </section>
+
+  <!-- WHAT'S IN THE BOX + PRICING -->
+  <section class="inbox">
+    <p class="section-label">What's included</p>
+    <h2 class="section-title">Download once, done.</h2>
+    <div class="inbox-grid">
+
+      <ul class="inbox-list">
+        <li><span class="check">✓</span> ListSmart app — double-click to launch, no terminal needed</li>
+        <li><span class="check">✓</span> Auto-installer — sets everything up on first run</li>
+        <li><span class="check">✓</span> Live Depop scraper built in</li>
+        <li><span class="check">✓</span> AI description writer powered by local AI (Mistral via Ollama)</li>
+        <li><span class="check">✓</span> Depop form field reference — all valid categories, styles, conditions</li>
+        <li><span class="check">✓</span> Works on Windows — no cloud, no API keys, no monthly fees</li>
+        <li><span class="check">✓</span> READ ME setup guide included</li>
+      </ul>
+
+      <div class="inbox-callout">
+        <div class="price">$15</div>
+        <div class="price-label">Launch price · One-time</div>
+        <p>Pay once. Keep it forever. No subscriptions, no API keys, no recurring anything.</p>
+        <a href="https://gumroad.com/PLACEHOLDER" class="btn-primary">Get ListSmart on Gumroad →</a>
+        <div class="no-sub-pills">
+          <span class="no-sub-pill">No subscription</span>
+          <span class="no-sub-pill">No API keys</span>
+          <span class="no-sub-pill">Runs locally</span>
+          <span class="no-sub-pill">Download once</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><strong>ListSmart</strong> by PlayWorks &nbsp;·&nbsp; works like play, not like work. &nbsp;·&nbsp; <a href="https://gumroad.com/PLACEHOLDER" style="color:#f48fb1;">Get it on Gumroad</a></p>
+    <p style="margin-top:8px;">© 2026 PlayWorks. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
