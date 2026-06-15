@@ -68,64 +68,69 @@
 
     /* ── HERO ── */
     .hero {
-      background: linear-gradient(135deg, #FFF0F5 0%, #FCE4EC 100%);
-      color: var(--dark);
-      padding: 100px 48px 80px;
+      background: var(--pink);
+      color: white;
+      padding: 64px 48px 0;
       text-align: center;
       position: relative;
       overflow: hidden;
-      border-bottom: 2px solid var(--pink-border);
     }
     .hero::before {
       content: '';
       position: absolute;
-      top: -80px;
-      right: -80px;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(194,24,91,0.08) 0%, transparent 70%);
+      top: -60px; right: -60px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
       pointer-events: none;
     }
     .hero-tag {
       display: inline-block;
-      background: var(--pink-pale);
-      border: 1px solid var(--pink-border);
-      color: var(--pink);
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: white;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
       padding: 6px 16px;
       border-radius: 50px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
     .hero h1 {
-      font-size: clamp(42px, 7vw, 76px);
+      font-size: clamp(42px, 7vw, 80px);
       font-weight: 900;
-      line-height: 1.05;
+      line-height: 1.0;
       letter-spacing: -2px;
-      margin-bottom: 12px;
-      color: var(--dark);
+      margin-bottom: 8px;
+      color: white;
     }
     .hero h1 .highlight {
-      color: var(--pink);
+      color: rgba(255,255,255,0.75);
     }
     .hero-tagline {
-      font-size: 16px;
-      color: var(--pink);
+      font-size: 17px;
+      color: rgba(255,255,255,0.85);
       font-style: italic;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
       font-weight: 500;
     }
     .hero-desc {
-      font-size: clamp(16px, 2.5vw, 20px);
-      color: #555;
-      max-width: 700px;
-      margin: 0 auto 48px;
+      font-size: clamp(15px, 2vw, 18px);
+      color: rgba(255,255,255,0.9);
+      max-width: 680px;
+      margin: 0 auto 36px;
       line-height: 1.7;
     }
     .hero-desc strong {
-      color: var(--dark);
+      color: white;
       font-weight: 700;
     }
     .hero-buttons {
@@ -133,41 +138,55 @@
       gap: 16px;
       justify-content: center;
       flex-wrap: wrap;
+      margin-bottom: 16px;
     }
     .btn-primary {
-      background: var(--pink);
-      color: white;
+      background: white;
+      color: var(--pink);
       padding: 16px 40px;
       border-radius: 50px;
       font-weight: 800;
       font-size: 16px;
       text-decoration: none;
       transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 24px rgba(194,24,91,0.3);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.15);
     }
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 32px rgba(194,24,91,0.4);
-      background: var(--pink-light);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
     }
     .btn-secondary {
-      background: white;
-      color: var(--pink);
+      background: transparent;
+      color: white;
       padding: 16px 40px;
       border-radius: 50px;
       font-weight: 700;
       font-size: 16px;
       text-decoration: none;
-      border: 2px solid var(--pink-border);
+      border: 2px solid rgba(255,255,255,0.5);
       transition: background 0.2s, border-color 0.2s;
     }
-    .btn-secondary:hover { border-color: var(--pink); background: var(--pink-blush); }
+    .btn-secondary:hover { border-color: white; background: rgba(255,255,255,0.1); }
     .hero-price-note {
-      margin-top: 24px;
+      margin-bottom: 36px;
       font-size: 13px;
-      color: #999;
+      color: rgba(255,255,255,0.65);
     }
-    .hero-price-note strong { color: var(--pink); }
+    .hero-price-note strong { color: white; }
+
+    /* ── HERO SCREENSHOT ── */
+    .hero-screenshot {
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-screenshot img {
+      width: 100%;
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 -8px 60px rgba(0,0,0,0.25);
+      display: block;
+    }
 
     /* ── PAIN POINT ── */
     .pain {
@@ -499,6 +518,9 @@
       <a href="#how-it-works" class="btn-secondary">See how it works</a>
     </div>
     <p class="hero-price-note"><strong>Launch price: $15</strong> · One-time purchase · No subscription ever</p>
+    <div class="hero-screenshot">
+      <img src="screenshot.png" alt="ListSmart app showing live Depop scout results, top hashtags, and ready-to-paste description" />
+    </div>
   </section>
 
   <!-- PAIN POINT -->
